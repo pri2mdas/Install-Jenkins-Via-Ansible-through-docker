@@ -1,0 +1,20 @@
+---
+- name: Install and run Jenkins container
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Pull Jenkins LTS image
+      community.docker.docker_image:
+        name: jenkins/jenkins
+        tag: lts
+        source: pull
+
+    - name: Start Jenkins container
+      community.docker.docker_container:
+        name: jenkins
+        image: jenkins/jenkins:lts
+        state: started
+        restart_policy: unless-stopped
+        published_ports:
+          - "8080:8080"
